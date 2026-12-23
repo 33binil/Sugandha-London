@@ -191,7 +191,9 @@ export async function createStage(canvas, isCancelled) {
     before = now
     time += dt
     const target = sceneAt(scrollY)
-    at = calm ? Math.round(target) : lerp(at, target, 1 - Math.exp(-dt * 7))
+    // Follows gently, and tightens up when the page moves fast so the bottle keeps pace.
+    const follow = 7 + 14 * clamp(Math.abs(target - at) - 0.2, 0, 0.4)
+    at = calm ? Math.round(target) : lerp(at, target, 1 - Math.exp(-dt * follow))
     if (Math.abs(at - target) < 0.0005) at = target
     pointer.x = lerp(pointer.x, pointer.tx, 1 - Math.exp(-dt * 4))
     pointer.y = lerp(pointer.y, pointer.ty, 1 - Math.exp(-dt * 4))
