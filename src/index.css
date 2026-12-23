@@ -1,0 +1,57 @@
+@import 'tailwindcss';
+
+/* Side-by-side layout for landscape screens. Portrait phones and tablets stack. Same query in three/scene.js. */
+@custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 11/10));
+/* Phones held sideways. */
+@custom-variant short (@media (max-height: 500px) and (min-aspect-ratio: 11/10));
+
+@theme {
+  --color-ink: #000000;
+  --color-bone: #efe9dc;
+  --color-ash: #aaa294;
+  --color-gold: #cda75f;
+  --font-display: 'Bellefair', 'Times New Roman', serif;
+  --font-sans: 'Jost Variable', 'Century Gothic', sans-serif;
+}
+
+@layer base {
+  html { background: var(--color-ink); color-scheme: dark; }
+  body {
+    background: var(--color-ink);
+    color: var(--color-bone);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+  ::selection { background: var(--color-gold); color: #000; }
+  :focus-visible { outline: 1px solid var(--color-gold); outline-offset: 6px; }
+}
+
+/* Opening: the lotus is drawn in the centre, then rises into the header. */
+.brand {
+  --from-y: calc(50svh - 5.5rem);
+  transform-origin: 50% 0;
+  animation: brand-rise 1.3s cubic-bezier(0.7, 0, 0.15, 1) 1.7s both;
+}
+.brand-line {
+  fill: none;
+  stroke: var(--color-bone);
+  stroke-width: 5;
+  stroke-dasharray: 1;
+  animation: draw 1.6s cubic-bezier(0.5, 0, 0.2, 1) both, vanish 0.5s linear 1.6s both;
+}
+.brand-fill { animation: appear 0.6s linear 1.2s both; }
+.brand-word { animation: appear 0.9s linear 2.6s both; }
+.after-intro { animation: appear 1.4s linear 3.2s both; }
+
+@keyframes draw { from { stroke-dashoffset: 1; } to { stroke-dashoffset: 0; } }
+@keyframes appear { from { opacity: 0; } }
+@keyframes vanish { to { opacity: 0; } }
+@keyframes brand-rise {
+  from { transform: translateY(var(--from-y)) scale(2.6); }
+  to { transform: none; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .brand, .brand-line, .brand-fill, .brand-word, .after-intro { animation: none; }
+  .brand-line { opacity: 0; }
+}
