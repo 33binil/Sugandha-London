@@ -4,6 +4,7 @@ import { studio } from './studio.js'
 
 const { clamp, lerp } = THREE.MathUtils
 const WIDE = '(min-width: 768px) and (min-aspect-ratio: 11/10)'
+const DESK = '(min-width: 1200px) and (min-aspect-ratio: 11/10)'
 export const FOV = 26
 
 // Everything a scroll-driven scene shares: renderer, reflections, scroll position, pointer and clock.
@@ -20,7 +21,7 @@ export function createRunner(canvas) {
   const backdrop = createBackdrop()
   scene.add(backdrop.mesh)
 
-  const view = { w: 1, h: 1, narrow: false }
+  const view = { w: 1, h: 1, narrow: false, desk: false }
   const sections = [...document.querySelectorAll('[data-scene]')]
   let stops = []
 
@@ -28,6 +29,7 @@ export function createRunner(canvas) {
     view.w = canvas.clientWidth || 1
     view.h = canvas.clientHeight || 1
     view.narrow = !matchMedia(WIDE).matches
+    view.desk = matchMedia(DESK).matches
     renderer.setPixelRatio(Math.min(devicePixelRatio, view.narrow ? 1.75 : 2))
     renderer.setSize(view.w, view.h, false)
     camera.aspect = view.w / view.h

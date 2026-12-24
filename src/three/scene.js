@@ -15,7 +15,8 @@ export async function createStage(canvas, isCancelled) {
   const runner = createRunner(canvas)
   const { calm, renderer, scene, camera, view, pointer, backdrop } = runner
 
-  const textures = PERFUMES.map((p) => labelTexture(p.name))
+  // The opening screen has a label of its own, without a perfume name.
+  const textures = [labelTexture(), ...PERFUMES.map((p) => labelTexture(p.name))]
   textures.forEach((t) => renderer.initTexture(t))
   const neutral = new THREE.Color('#d9b36c')
   const colours = [neutral, ...PERFUMES.map((p) => new THREE.Color(p.glow)), neutral]
@@ -39,20 +40,27 @@ export async function createStage(canvas, isCancelled) {
     const turns = calm ? 0 : Math.min(i + f, last)
     const idle = calm ? 0 : Math.sin(time * 0.35) * 0.16
     bottle.spin(turns * TURN + idle + pointer.x * 0.28 + (1 - opening) * -0.9)
-    bottle.setLabel(textures[clamp(Math.floor(at + 0.5) - 1, 0, last - 1)])
+    bottle.setLabel(textures[clamp(Math.floor(at + 0.5), 0, last)])
     bottle.setLight(colour, lit, 0.24)
 
     // Framing
     const tan = Math.tan(degToRad(FOV / 2))
     const chapter = smootherstep(at, 0, 1)
     const soloDist = view.narrow ? Math.max(13.4, 2.5 / (tan * camera.aspect)) : 11.9
-    const dist = soloDist - chapter * (view.narrow ? 0 : 0.3) + (1 - opening) * 1.2
+    // Upright tablets: stand back a little on the opening screen, so the cap clears the words above it.
+    const room = view.narrow && camera.aspect > 0.6 ? 2.6 * (1 - chapter) : 0
+    const dist = soloDist + room - chapter * (view.narrow ? 0 : 0.3) + (1 - opening) * 1.2
     const visibleH = 2 * tan * dist
     // Share of the screen height at which the bottle's middle sits.
     const mid = lerp(view.narrow ? 0.45 : 0.485, view.narrow ? 0.61 : 0.485, chapter)
     const lookY = 1.62 + (0.5 - mid) * visibleH
     camera.position.set(0, lookY + 0.9 - pointer.y * 0.25, dist)
     camera.lookAt(0, lookY, 0)
+
+    // On desktop the opening picture slides to the right, clear of the words. Shifting the lens
+    // rather than the bottle keeps the label square to the viewer. 1 is half the screen width.
+    const slide = view.desk ? 0.46 * (1 - chapter) : 0
+    camera.projectionMatrix.elements[8] = -slide
 
     // The key light swings round the cap as it comes up, and leans with the pointer.
     scene.environmentIntensity = lit * 1.05
@@ -64,6 +72,7 @@ export async function createStage(canvas, isCancelled) {
     backdrop.uAspect.value = camera.aspect
     backdrop.uHorizon.value = clamp(mid - 1.35 / visibleH, 0.12, 0.6)
     backdrop.uCentre.value = mid + 0.04
+    backdrop.uSlide.value = (slide / 2) * camera.aspect
   }
 
   // The delay lets the logo finish drawing.

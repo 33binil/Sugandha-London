@@ -6,7 +6,24 @@ export const INSTAGRAM = 'https://www.instagram.com/sugandhalondon'
 // While this is empty, every Enquire button opens an Instagram message instead.
 export const WHATSAPP = ''
 
+// Shown on the Contact page once filled in. Leave empty to hide.
+export const EMAIL = ''
+export const PHONE = ''
+export const ADDRESS = ''
+
+// About us page. Put each photo in public/, then add a line such as:
+// { name: 'Full name', role: 'Founder', photo: '/team-name.webp' },
+// While the list is empty, sample cards show on localhost only and the published site hides the section.
+export const TEAM = []
+
 export const CUSTOMISED_PAGE = '/customised/'
+
+export const MENU = [
+  { label: 'Home', href: '/' },
+  { label: 'About us', href: '/about/' },
+  { label: 'Products', href: '/products/' },
+  { label: 'Contact', href: '/contact/' },
+]
 
 export function enquireUrl(perfume) {
   if (!WHATSAPP) return 'https://ig.me/m/sugandhalondon'

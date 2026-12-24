@@ -1,4 +1,4 @@
-import { useEffect } from 'react'
+import { useEffect, useState } from 'react'
 import Footer from '../components/Footer.jsx'
 import Header from '../components/Header.jsx'
 import Hero from '../components/Hero.jsx'
@@ -15,6 +15,16 @@ export default function Home() {
   useCopyFade()
   useSceneScroll()
 
+  // The site menu takes over from the perfume links once the customised poster arrives.
+  const [menu, setMenu] = useState(false)
+  useEffect(() => {
+    const poster = document.getElementById('customised')
+    const update = () => setMenu(poster.getBoundingClientRect().top < innerHeight / 2)
+    update()
+    addEventListener('scroll', update, { passive: true })
+    return () => removeEventListener('scroll', update)
+  }, [])
+
   // The browser looks for the section in the address before React has drawn it, so go there now.
   useEffect(() => {
     const [entry] = performance.getEntriesByType('navigation')
@@ -25,7 +35,7 @@ export default function Home() {
 
   return (
     <>
-      <Header />
+      <Header menu={menu} />
       <div className="relative">
         <Stage load={loadScene} />
         <main className="relative z-10">

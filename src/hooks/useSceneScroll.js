@@ -40,6 +40,7 @@ export default function useSceneScroll() {
     let heading = 0
     const moveTo = (y) => scrollTo({ top: y, behavior: 'instant' })
     const zoomed = () => (window.visualViewport?.scale ?? 1) > 1.01
+    const menuOpen = () => document.querySelector('dialog[open]') !== null
 
     const stop = () => {
       cancelAnimationFrame(frame)
@@ -79,7 +80,7 @@ export default function useSceneScroll() {
     // a change of direction or a clear jump in strength counts as a new scroll.
     let last = { time: -Infinity, size: 0, dir: 0 }
     const onWheel = (e) => {
-      if (e.ctrlKey || zoomed() || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
+      if (e.ctrlKey || zoomed() || menuOpen() || Math.abs(e.deltaY) <= Math.abs(e.deltaX)) return
       e.preventDefault()
       const now = performance.now()
       const size = Math.abs(e.deltaY)
@@ -95,7 +96,7 @@ export default function useSceneScroll() {
 
     let touch = null
     const onTouchStart = (e) => {
-      touch = e.touches.length === 1 && !zoomed() ? { y: e.touches[0].clientY, done: false } : null
+      touch = e.touches.length === 1 && !zoomed() && !menuOpen() ? { y: e.touches[0].clientY, done: false } : null
     }
     const onTouchMove = (e) => {
       if (!touch) return
@@ -111,7 +112,8 @@ export default function useSceneScroll() {
     }
 
     const onKey = (e) => {
-      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey) return
+      if (e.defaultPrevented || e.ctrlKey || e.metaKey || e.altKey || menuOpen()) return
+      if (e.key === ' ' && e.target.closest?.('button')) return
       const dir = e.key === ' ' ? (e.shiftKey ? -1 : 1) : KEYS[e.key]
       if (dir) {
         e.preventDefault()

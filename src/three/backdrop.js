@@ -10,6 +10,7 @@ export function createBackdrop() {
     uHorizon: { value: 0.3 },
     uSpread: { value: 1 },
     uCentre: { value: 0.5 },
+    uSlide: { value: 0 }, // how far the light behind the bottle sits to the right
   }
   const material = new THREE.ShaderMaterial({
     uniforms,
@@ -19,7 +20,7 @@ export function createBackdrop() {
     fragmentShader: `
       varying vec2 vUv;
       uniform vec3 uTint;
-      uniform float uAmount, uTime, uAspect, uHorizon, uSpread, uCentre;
+      uniform float uAmount, uTime, uAspect, uHorizon, uSpread, uCentre, uSlide;
 
       float hash(vec2 p) { p = fract(p * vec2(123.34, 456.21)); p += dot(p, p + 45.32); return fract(p.x * p.y); }
       float noise(vec2 p) {
@@ -45,11 +46,11 @@ export function createBackdrop() {
         float table = smoothstep(0.44, 0.8, fbm(vec2(p.x * 1.6 - depth * 1.2 + t, vUv.y * 26.0)));
         float onTable = smoothstep(-0.03, 0.12, depth) * smoothstep(1.1, 0.2, depth);
 
-        vec2 g = (p - vec2(0.0, uCentre)) / vec2(0.62 * uSpread, 0.52);
+        vec2 g = (p - vec2(uSlide, uCentre)) / vec2(0.62 * uSpread, 0.52);
         float halo = exp(-dot(g, g) * 1.7);
         float haze = 0.75 + 0.5 * fbm(p * 1.6 + vec2(t * 2.0, -t));
 
-        float light = halo * 0.3 * haze + leaves * fall * 0.24 * (1.0 - onTable) + table * onTable * 0.2 * exp(-abs(p.x) * 0.9);
+        float light = halo * 0.3 * haze + leaves * fall * 0.24 * (1.0 - onTable) + table * onTable * 0.2 * exp(-abs(p.x - uSlide) * 0.9);
         vec3 col = uTint * light * uAmount;
         col += (hash(gl_FragCoord.xy + fract(uTime)) - 0.5) / 255.0; // hides banding
         gl_FragColor = vec4(col, 1.0);
