@@ -1,4 +1,5 @@
 import { useEffect, useState } from 'react'
+import Closing from '../components/Closing.jsx'
 import Footer from '../components/Footer.jsx'
 import Header from '../components/Header.jsx'
 import Hero from '../components/Hero.jsx'
@@ -44,6 +45,7 @@ export default function Home() {
             <Perfume key={p.id} perfume={p} />
           ))}
           <Poster />
+          <Closing />
         </main>
       </div>
       <Footer />

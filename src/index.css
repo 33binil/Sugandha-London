@@ -53,6 +53,9 @@
   to { transform: none; }
 }
 
+/* Lines that rise into place while their section scrolls in. A larger --lag arrives later. */
+.rise { transform: translateY(calc(var(--away, 0) * var(--lag, 1) * 7rem)); }
+
 /* Site menu: links fade in when they replace the perfume names. */
 @utility menu-in { animation: appear 0.6s linear both; }
 .menu-sheet[open] { animation: appear 0.3s linear both; }
@@ -79,4 +82,5 @@
   .brand, .brand-line, .brand-fill, .brand-word, .after-intro { animation: none; }
   .brand-line { opacity: 0; }
   .menu-sheet[open] { animation: none; }
+  .rise { transform: none; }
 }

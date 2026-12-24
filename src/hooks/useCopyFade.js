@@ -15,6 +15,7 @@ export default function useCopyFade() {
         const leaving = i === items.length - 1 ? 0 : Math.max(0, 1 - bottom / vh)
         const away = Math.max(entering, leaving)
         el.style.opacity = String(Math.max(0, 1 - away * 2.4))
+        el.style.setProperty('--away', away.toFixed(3)) // for text that also moves, see .rise
       })
       // The header steps aside once the footer starts to push the line-up away.
       const past = vh - items.at(-1).section.getBoundingClientRect().bottom
