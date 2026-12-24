@@ -76,6 +76,7 @@ function labelGeometry() {
   return new THREE.CylinderGeometry(1.004, 1.004, LABEL_H, 64, 1, true, -LABEL_ARC / 2, LABEL_ARC)
 }
 
+// Without a name the label carries only the logo and the concentration, for the opening screen.
 export function labelTexture(name) {
   const w = 1312, h = 1200
   const c = document.createElement('canvas')
@@ -109,12 +110,16 @@ export function labelTexture(name) {
       at += widths[i]
     })
   }
-  spaced(name.toUpperCase(), 116, 14, 828)
-  spaced(CONCENTRATION.toUpperCase(), 66, 11, 960)
-  x.font = '72px Bellefair'
-  x.fillText('50 ML', 88, 1125)
-  x.textAlign = 'right'
-  x.fillText('1.69 FL OZ', w - 88, 1125)
+  if (name) {
+    spaced(name.toUpperCase(), 116, 14, 828)
+    spaced(CONCENTRATION.toUpperCase(), 66, 11, 960)
+    x.font = '72px Bellefair'
+    x.fillText('50 ML', 88, 1125)
+    x.textAlign = 'right'
+    x.fillText('1.69 FL OZ', w - 88, 1125)
+  } else {
+    spaced(CONCENTRATION.toUpperCase(), 78, 13, 930)
+  }
 
   const t = new THREE.CanvasTexture(c)
   t.colorSpace = THREE.SRGBColorSpace

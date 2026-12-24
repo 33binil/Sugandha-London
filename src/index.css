@@ -2,6 +2,8 @@
 
 /* Side-by-side layout for landscape screens. Portrait phones and tablets stack. Same query in three/scene.js. */
 @custom-variant wide (@media (min-width: 768px) and (min-aspect-ratio: 11/10));
+/* Desktop: the opening screen puts words left and the bottle right. Same query in three/runner.js. */
+@custom-variant desk (@media (min-width: 1200px) and (min-aspect-ratio: 11/10));
 /* Phones held sideways. */
 @custom-variant short (@media (max-height: 500px) and (min-aspect-ratio: 11/10));
 
@@ -51,6 +53,10 @@
   to { transform: none; }
 }
 
+/* Site menu: links fade in when they replace the perfume names. */
+@utility menu-in { animation: appear 0.6s linear both; }
+.menu-sheet[open] { animation: appear 0.3s linear both; }
+
 /* Pages and links that arrive past the opening. */
 .no-intro :is(.brand, .brand-line, .brand-fill, .brand-word, .after-intro) { animation: none; }
 .no-intro .brand-line { opacity: 0; }
@@ -72,4 +78,5 @@
 @media (prefers-reduced-motion: reduce) {
   .brand, .brand-line, .brand-fill, .brand-word, .after-intro { animation: none; }
   .brand-line { opacity: 0; }
+  .menu-sheet[open] { animation: none; }
 }

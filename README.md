@@ -9,6 +9,8 @@ Vite, React (JavaScript), Tailwind CSS 4 and Three.js.
 | Change | File |
 | --- | --- |
 | Perfumes, notes, colours, WhatsApp number | `src/data/site.js` |
+| Menu, team members, email, phone, address | `src/data/site.js` |
+| About us, Products and Contact pages | `src/pages/`, photos in `public/` |
 | Logo paths | `src/data/logo.js` |
 | Bottle shape, materials, label | `src/three/bottle.js` |
 | Home page camera and scroll scenes | `src/three/scene.js` |
