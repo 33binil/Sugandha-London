@@ -6,6 +6,8 @@ export const INSTAGRAM = 'https://www.instagram.com/sugandhalondon'
 // While this is empty, every Enquire button opens an Instagram message instead.
 export const WHATSAPP = ''
 
+export const CUSTOMISED_PAGE = '/customised/'
+
 export function enquireUrl(perfume) {
   if (!WHATSAPP) return 'https://ig.me/m/sugandhalondon'
   const text = perfume

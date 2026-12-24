@@ -51,6 +51,24 @@
   to { transform: none; }
 }
 
+/* Pages and links that arrive past the opening. */
+.no-intro :is(.brand, .brand-line, .brand-fill, .brand-word, .after-intro) { animation: none; }
+.no-intro .brand-line { opacity: 0; }
+
+/* Customised poster. Tall screens: the photo fills the page. Wide screens: it sits on the right and melts into black. */
+.poster-photo { position: absolute; inset: 0; width: 100%; height: 86%; object-fit: cover; object-position: 44% 100%; }
+@media (min-width: 768px) and (min-aspect-ratio: 11/10) {
+  .poster-photo {
+    /* Centred, but never so high that the bag's handles reach the logo in the header. */
+    inset: max(50lvh - 25.4vw, 10lvh) 0 auto auto;
+    width: 76vw;
+    height: min(50.7vw, 90lvh);
+    object-position: 50% 100%;
+    mask-image: linear-gradient(to right, transparent 2%, #000 24%), linear-gradient(transparent, #000 12% 90%, transparent);
+    mask-composite: intersect;
+  }
+}
+
 @media (prefers-reduced-motion: reduce) {
   .brand, .brand-line, .brand-fill, .brand-word, .after-intro { animation: none; }
   .brand-line { opacity: 0; }

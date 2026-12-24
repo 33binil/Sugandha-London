@@ -123,7 +123,7 @@ export function labelTexture(name) {
 }
 
 // Adds a coloured edge light, and for the floor reflection a fade towards the ground.
-function withEdgeLight(material, uniforms, reflection) {
+export function withEdgeLight(material, uniforms, reflection) {
   material.onBeforeCompile = (shader) => {
     Object.assign(shader.uniforms, uniforms)
     shader.vertexShader = shader.vertexShader
