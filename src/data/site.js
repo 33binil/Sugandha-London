@@ -17,11 +17,12 @@ export const ADDRESS = ''
 export const TEAM = []
 
 export const CUSTOMISED_PAGE = '/customised/'
+export const PRODUCTS_PAGE = '/products/'
 
 export const MENU = [
   { label: 'Home', href: '/' },
   { label: 'About us', href: '/about/' },
-  { label: 'Products', href: '/products/' },
+  { label: 'Products', href: PRODUCTS_PAGE },
   { label: 'Contact', href: '/contact/' },
 ]
 

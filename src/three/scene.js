@@ -7,6 +7,7 @@ const { clamp, lerp, smootherstep, degToRad } = THREE.MathUtils
 const TURN = Math.PI * 2
 
 // Home page: one bottle carries the hero and every perfume, then goes dark under the customised poster.
+// The closing words after the poster have only the golden light behind them.
 export async function createStage(canvas, isCancelled) {
   // Label textures are drawn with the web font, so it has to be ready first.
   await document.fonts.load('60px Bellefair', 'AMRVEDNY')
@@ -26,7 +27,7 @@ export async function createStage(canvas, isCancelled) {
   const bottle = createBottle(textures[0])
   scene.add(bottle.root)
 
-  // 0 = hero, 1..n = perfumes, n + 1 = poster.
+  // 0 = hero, 1..n = perfumes, n + 1 = poster, n + 2 = closing words.
   function draw(at, time, intro) {
     const i = clamp(Math.floor(at), 0, colours.length - 1)
     const f = smootherstep(at - i, 0, 1)
@@ -42,6 +43,7 @@ export async function createStage(canvas, isCancelled) {
     bottle.spin(turns * TURN + idle + pointer.x * 0.28 + (1 - opening) * -0.9)
     bottle.setLabel(textures[clamp(Math.floor(at + 0.5), 0, last)])
     bottle.setLight(colour, lit, 0.24)
+    bottle.root.visible = leaving < 1
 
     // Framing
     const tan = Math.tan(degToRad(FOV / 2))
@@ -67,7 +69,8 @@ export async function createStage(canvas, isCancelled) {
     scene.environmentRotation.y = (1 - opening) * 2.3 + pointer.x * 0.22
 
     backdrop.uTint.value.copy(colour)
-    backdrop.uAmount.value = smootherstep(intro, 0.35, 1) * (view.narrow ? 0.62 : 0.85) * (1 - leaving)
+    backdrop.uAmount.value = smootherstep(intro, 0.35, 1) * (view.narrow ? 0.62 : 0.85)
+      * Math.max(1 - leaving, smootherstep(at, last + 1.1, last + 2))
     backdrop.uTime.value = calm ? 0 : time
     backdrop.uAspect.value = camera.aspect
     backdrop.uHorizon.value = clamp(mid - 1.35 / visibleH, 0.12, 0.6)
