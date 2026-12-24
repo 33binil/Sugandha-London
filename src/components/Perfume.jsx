@@ -1,4 +1,4 @@
-import { CONCENTRATION } from '../data/site.js'
+import { CONCENTRATION, enquireUrl } from '../data/site.js'
 
 export default function Perfume({ perfume }) {
   return (
@@ -15,6 +15,15 @@ export default function Perfume({ perfume }) {
             {perfume.name}
           </h2>
           <p className="mt-2 text-base text-bone/80 wide:mt-4 wide:text-lg">{CONCENTRATION}, 50 ml</p>
+          <a
+            href={enquireUrl(perfume.name)}
+            target="_blank"
+            rel="noreferrer"
+            aria-label={`Enquire about ${perfume.name}`}
+            className="mt-1 inline-block py-1 text-base text-gold underline decoration-gold/40 underline-offset-[6px] transition-colors hover:decoration-gold wide:mt-4"
+          >
+            Enquire
+          </a>
         </div>
 
         <dl

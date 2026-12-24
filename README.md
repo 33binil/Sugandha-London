@@ -11,7 +11,11 @@ Vite, React (JavaScript), Tailwind CSS 4 and Three.js.
 | Perfumes, notes, colours, WhatsApp number | `src/data/site.js` |
 | Logo paths | `src/data/logo.js` |
 | Bottle shape, materials, label | `src/three/bottle.js` |
-| Camera, scroll scenes, lighting | `src/three/scene.js` |
+| Home page camera and scroll scenes | `src/three/scene.js` |
+| Customised page camera, scenes and perfume colours | `src/three/customised.js` |
+| Amber bottle, tube box and bag | `src/three/giftset.js` |
+| Customised poster on the home page | `src/components/Poster.jsx`, photos in `public/` |
+| Customised page text | `src/pages/Customised.jsx` |
 | Auto-scroll from bottle to bottle | `src/hooks/useSceneScroll.js` |
 | Background light | `src/three/backdrop.js` |
 | Colours, fonts, opening animation | `src/index.css` |
